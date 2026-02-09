@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>李超哲 | 哲文设计工作室 - 黑白艺术空间设计</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #121212;
+      --dark-gray: #2d2d2d;
+      --medium-gray: #4a4a4a;
+      --light-gray: #e0e0e0;
+      --white: #ffffff;
+      --accent: #c0c0c0;
+      --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.25);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--white);
+      color: var(--black);
+      line-height: 1.6;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    
+    /* 黑白艺术感导航 */
+    header {
+      position: fixed;
+      width: 100%;
+      padding: 1.8rem 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      transition: var(--transition);
+      background: transparent;
+    }
+    
+    header.scrolled {
+      background: rgba(18, 18, 18, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1.2rem 8%;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--black);
+      text-decoration: none;
+      letter-spacing: 1px;
+      position: relative;
+      transition: var(--transition);
+    }
+    
+    header.scrolled .logo {
+      color: var(--white);
+    }
+    
+    .logo:after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--black);
+      transition: var(--transition);
+    }
+    
+    header.scrolled .logo:after {
+      background: var(--white);
+    }
+    
+    .logo:hover:after {
+      width: 100%;
+    }
+    
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 3rem;
+    }
+    
+    nav a {
+      text-decoration: none;
+      color: var(--black);
+      font-size: 1.1rem;
+      font-weight: 500;
+      position: relative;
+      padding: 0.5rem 0;
+      transition: var(--transition);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    header.scrolled nav a {
+      color: var(--white);
+    }
+    
+    nav a:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--black);
+      transition: var(--transition);
+    }
+    
+    header.scrolled nav a:after {
+      background: var(--white);
+    }
+    
+    nav a:hover {
+      color: var(--accent);
+    }
+    
+    nav a:hover:after {
+      width: 100%;
+      background: var(--accent);
+    }
+    
+    /* 动态视差英雄区域 */
+    .hero {
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 0 12%;
+    }
+    
+    .hero-content {
+      max-width: 700px;
+      z-index: 2;
+      transform: translateY(30px);
+      opacity: 0;
+      transition: all 1s ease;
+    }
+    
+    .hero-content.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 5.5rem;
+      line-height: 1.1;
+      margin-bottom: 1.8rem;
+      color: var(--black);
+      text-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      letter-spacing: -1px;
+    }
+    
+    .hero p {
+      font-size: 1.6rem;
+      margin-bottom: 2.8rem;
+      max-width: 650px;
+      position: relative;
+      padding-left: 1.8rem;
+      color: var(--medium-gray);
+    }
+    
+    .hero p:before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 75%;
+      width: 2px;
+      background: var(--medium-gray);
+    }
+    
+    .cta-buttons {
+      display: flex;
+      gap: 1.5rem;
+    }
+    
+    .btn {
+      padding: 1.2rem 2.8rem;
+      border: 2px solid var(--black);
+      background: transparent;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    header.scrolled .btn {
+      border-color: var(--white);
+      color: var(--white);
+    }
+    
+    header.scrolled .btn:hover {
+      background: var(--white);
+      color: var(--black);
+    }
+    
+    .btn-primary {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
+    }
+    
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--black);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+    
+    header.scrolled .btn-primary {
+      background: var(--white);
+      color: var(--black);
+    }
+    
+    header.scrolled .btn-primary:hover {
+      background: var(--black);
+      color: var(--white);
+    }
+    
+    .btn:after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--white);
+      opacity: 0;
+      transition: var(--transition);
+      z-index: -1;
+    }
+    
+    .btn-primary:after {
+      background: var(--black);
+    }
+    
+    .btn:hover:after {
+      opacity: 1;
+    }
+    
+    /* 视差背景元素 */
+    .parallax-layer {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .layer-1 {
+      z-index: 1;
+      background: linear-gradient(135deg, var(--light-gray) 0%, var(--white) 100%);
+    }
+    
+    .layer-2 {
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--white);
+    }
+    
+    .layer-2 div {
+      background: var(--light-gray);
+      transition: var(--transition);
+    }
+    
+    .layer-2 div:hover {
+      background: var(--medium-gray);
+      transform: scale(1.1);
+    }
+    
+    .layer-3 {
+      z-index: 3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .layer-3 img {
+      width: 85%;
+      height: auto;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.2);
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+    
+    .layer-3 img:hover {
+      filter: grayscale(0%) contrast(1.2) brightness(1.1);
+      transform: scale(1.03);
+    }
+    
+    /* 服务项目 */
+    .services {
+      padding: 10rem 8%;
+      background: var(--white);
+    }
+    
+    .section-header {
+      text-align: center;
+      margin-bottom: 6rem;
+      position: relative;
+    }
+    
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+    }
+    
+    .section-header h2:after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: var(--black);
+    }
+    
+    .section-header p {
+      max-width: 700px;
+      margin: 1.5rem auto 0;
+      color: var(--medium-gray);
+      font-size: 1.2rem;
+    }
+    
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+    }
+    
+    .service-card {
+      background: var(--light-gray);
+      padding: 3.5rem 2.5rem;
+      border-radius: 8px;
+      text-align: center;
+      transition: var(--transition);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    
+    .service-card:hover {
+      transform: translateY(-15px);
+      box-shadow: var(--shadow-hover);
+    }
+    
+    .service-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1.8rem;
+      color: var(--black);
+      transition: var(--transition);
+    }
+    
+    .service-card:hover .service-icon {
+      color: var(--accent);
+      transform: scale(1.15);
+    }
+    
+    .service-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+      font-weight: 600;
+    }
+    
+    .service-card p {
+      color: var(--medium-gray);
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+    
+    /* 作品集画廊 */
+    .portfolio {
+      padding: 8rem 8%;
+      background: var(--dark-gray);
+      position: relative;
+    }
+    
+    .portfolio-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-bottom: 4rem;
+    }
+    
+    .filter-btn {
+      padding: 0.8rem 2rem;
+      background: transparent;
+      border: 2px solid var(--light-gray);
+      color: var(--light-gray);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      transition: var(--transition);
+      border-radius: 30px;
+    }
+    
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--white);
+      color: var(--black);
+      border-color: var(--white);
+    }
+    
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 2.2rem;
+    }
+    
+    .project {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      position: relative;
+      height: 320px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    
+    .project:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-hover);
+    }
+    
+    .project-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease, filter 0.4s ease;
+      filter: grayscale(100%);
+    }
+    
+    .project:hover .project-img {
+      transform: scale(1.08);
+      filter: grayscale(0%);
+    }
+    
+    .project-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+      padding: 2rem;
+      transform: translateY(100%);
+      transition: transform 0.4s ease;
+    }
+    
+    .project:hover .project-overlay {
+      transform: translateY(0);
+    }
+    
+    .project-title {
+      font-family: 'Playfair Display', serif;
+      color: var(--white);
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .project-category {
+      color: var(--accent);
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+    
+    /* 客户评价 */
+    .testimonials {
+      padding: 10rem 8%;
+      background: var(--white);
+      position: relative;
+    }
+    
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+    }
+    
+    .testimonial-card {
+      background: var(--light-gray);
+      padding: 3rem;
+      border-radius: 8px;
+      position: relative;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+    
+    .testimonial-card:hover {
+      transform: scale(1.03);
+      background: var(--black);
+      color: var(--white);
+    }
+    
+    .testimonial-card:hover .client-name {
+      color: var(--accent);
+    }
+    
+    .quote-icon {
+      font-size: 4rem;
+      color: var(--medium-gray);
+      opacity: 0.3;
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .testimonial-text {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 2;
+      font-style: italic;
+    }
+    
+    .client-info {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+    
+    .client-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--dark-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--white);
+    }
+    
+    .client-details {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .client-name {
+      font-size: 1.3rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    
+    .client-project {
+      color: var(--medium-gray);
+      font-size: 1.1rem;
+    }
+    
+    /* 关于部分 */
+    .about {
+      padding: 8rem 8%;
+      background: var(--dark-gray);
+      color: var(--white);
+    }
+    
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      margin-bottom: 2rem;
+      color: var(--white);
+    }
+    
+    .about-text p {
+      margin-bottom: 1.8rem;
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: var(--light-gray);
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    
+    .stat-item {
+      text-align: center;
+    }
+    
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+    }
+    
+    .stat-label {
+      font-size: 1.1rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .about-image {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow-hover);
+      position: relative;
+    }
+    
+    .about-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: var(--transition);
+    }
+    
+    .about-image:hover img {
+      transform: scale(1.05);
+    }
+    
+    /* 页脚 */
+    footer {
+      background: var(--black);
+      color: var(--light-gray);
+      padding: 6rem 8% 3rem;
+      position: relative;
+    }
+    
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+      margin-bottom: 4rem;
+    }
+    
+    .footer-col h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--white);
+      margin-bottom: 2rem;
+      position: relative;
+      padding-bottom: 0.8rem;
+    }
+    
+    .footer-col h3:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 2px;
+      background: var(--accent);
+    }
+    
+    .footer-links {
+      list-style: none;
+    }
+    
+    .footer-links li {
+      margin-bottom: 1.2rem;
+    }
+    
+    .footer-links a {
+      color: var(--light-gray);
+      text-decoration: none;
+      transition: var(--transition);
+      display: inline-block;
+      position: relative;
+      padding-left: 1.5rem;
+    }
+    
+    .footer-links a:before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0;
+      transition: var(--transition);
+    }
+    
+    .footer-links a:hover {
+      color: var(--white);
+      padding-left: 2rem;
+    }
+    
+    .footer-links a:hover:before {
+      opacity: 1;
+    }
+    
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+    }
+    
+    .contact-icon {
+      font-size: 1.4rem;
+      color: var(--accent);
+    }
+    
+    .copyright {
+      text-align: center;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 1rem;
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    
+    .social-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      font-size: 1.3rem;
+      transition: var(--transition);
+    }
+    
+    .social-icon:hover {
+      background: var(--accent);
+      color: var(--black);
+      transform: translateY(-5px);
+    }
+    
+    /* 回到顶部按钮 */
+    .back-to-top {
+      position: fixed;
+      right: 30px;
+      bottom: 30px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--black);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      cursor: pointer;
+      z-index: 999;
+      box-shadow: var(--shadow);
+    }
+    
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .back-to-top:hover {
+      background: var(--accent);
+      transform: translateY(-5px);
+    }
+    
+    /* 响应式调整 */
+    @media (max-width: 992px) {
+      .hero h1 {
+        font-size: 4.5rem;
+      }
+      
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+      
+      .about-image {
+        order: -1;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      header {
+        padding: 1.5rem 5%;
+      }
+      
+      .hero {
+        padding: 0 5%;
+      }
+      
+      .hero h1 {
+        font-size: 3.5rem;
+      }
+      
+      .hero p {
+        font-size: 1.3rem;
+      }
+      
+      .cta-buttons {
+        flex-direction: column;
+      }
+      
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+      
+      .section-header h2 {
+        font-size: 2.5rem;
+      }
+      
+      nav ul {
+        gap: 1.5rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+      
+      .section-header h2 {
+        font-size: 2rem;
+      }
+      
+      .gallery, .services-grid, .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    /* 动画效果 */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+    
+    .float {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    
+    .fade-in.appear {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .scale-in {
+      transform: scale(0.95);
+      opacity: 0;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+    
+    .scale-in.appear {
+      transform: scale(1);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <!-- 导航栏 -->
+  <header id="header">
+    <a href="#" class="logo">哲文设计工作室</a>
+    <nav>
+      <ul>
+        <li><a href="#home">首页</a></li>
+        <li><a href="#services">服务</a></li>
+        <li><a href="#portfolio">作品</a></li>
+        <li><a href="#testimonials">评价</a></li>
+        <li><a href="#about">关于</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 英雄区域 -->
+  <section class="hero" id="home">
+    <div class="parallax-layer layer-1"></div>
+    <div class="parallax-layer layer-2">
+      <div></div><div></div><div></div><div></div>
+      <div></div><div></div><div></div><div></div>
+      <div></div><div></div><div></div><div></div>
+    </div>
+    <div class="parallax-layer layer-3">
+      <img src="https://bailian-bmp-pre.oss-cn-hangzhou.aliyuncs.com/public/system_agent/PlaceHolder.png" alt="室内设计作品">
+    </div>
+    <div class="hero-content">
+      <h1>空间的黑白诗学</h1>
+      <p>用极简的黑白灰调，构建有温度的生活叙事，让每个空间都成为光影的艺术品</p>
+      <div class="cta-buttons">
+        <a href="#portfolio" class="btn btn-primary">查看作品</a>
+        <a href="#contact" class="btn">立即咨询</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 服务项目 -->
+  <section class="services" id="services">
+    <div class="section-header fade-in">
+      <h2>专业服务</h2>
+      <p>我们专注于创造具有艺术价值的室内空间，将功能与美学完美融合</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <div class="service-icon">🏠</div>
+        <h3>住宅空间设计</h3>
+        <p>从单身公寓到别墅大宅，打造符合居住者个性与生活方式的私密空间，注重细节与情感表达</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">🏢</div>
+        <h3>商业空间设计</h3>
+        <p>为品牌创造独特的空间语言，提升客户体验与品牌价值，涵盖零售、餐饮、办公等多种业态</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">🎨</div>
+        <h3>艺术装置设计</h3>
+        <p>将艺术元素融入空间，创造具有视觉冲击力的焦点区域，提升空间的文化内涵与艺术价值</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 作品集 -->
+  <section class="portfolio" id="portfolio">
+    <div class="section-header fade-in">
+      <h2>设计作品</h2>
+      <p>每一处空间都是对光影、材质与比例的深度探索</p>
+    </div>
+    <div class="portfolio-filters">
+      <button class="filter-btn active" data-filter="all">全部作品</button>
+      <button class="filter-btn" data-filter="residential">住宅空间</button>
+      <button class="filter-btn" data-filter="commercial">商业空间</button>
+      <button class="filter-btn" data-filter="art">艺术装置</button>
+    </div>
+    <div class="gallery">
+      <div class="project fade-in" data-category="residential">
+        <img src="https://bailian-bmp-pre.oss-cn-hangzhou.aliyuncs.com/public/system_agent/PlaceHolder.png" alt="黑白现代住宅" class="project-img">
+        <div class="project-overlay">
+          <h3 class="project-title">墨韵居所</h3>
+          <p class="project-category">高端住宅 | 2023</p>
+        </div>
+      </div>
+      <div class="project fade-in" data-category="commercial">
+        <img src="https://bailian-bmp-pre.oss-cn-hangzhou.aliyuncs.com/public/system_agent/PlaceHolder.png" alt="商业空间设计" class="project-img">
+        <div class="project-overlay">
+          <h3 class="project-title">云端会所</h3>
+          <p class="project-category">商业空间 | 2024</p>
+        </div>
+      </div>
+      <div class="project fade-in" data-category="art">
+        <img src="https://bailian-bmp-pre.oss-cn-hangzhou.aliyuncs.com/public/system_agent/PlaceHolder.png" alt="艺术装置" class="project-img">
+        <div class="project-overlay">
+          <h3 class="project-title">光影之舞</h3>
+          <p class="project-category">艺术装置 | 2022</p>
+        </div>
+      </div>
+      <div class="project fade-in" data-category="residential">
+        <img src="https://bailian-bmp-pre.oss-cn-hangzhou.aliyuncs.com/public/system_agent/PlaceHolder.png" alt="现代住宅设计" class="project-img">
+        <div class="project-overlay">
+          <h3 class="project-title">素心居</h3>
+          <p class="project-category">别墅设计 | 2024</p>
+        </div>
+      </div>
+      <div class="project fade-in" data-category="commercial">
+        <img src="https://bailian-bmp-pre.oss-cn-hangzhou.aliyuncs.com/public/system_agent/PlaceHolder.png" alt="商业空间设计" class="project-img">
+        <div class="project-overlay">
+          <h3 class="project-title">静界茶室</h3>
+          <p class="project-category">文化空间 | 2023</p>
+        </div>
+      </div>
+      <div class="project fade-in" data-category="art">
+        <img src="https://bailian-bmp-pre.oss-cn-hangzhou.aliyuncs.com/public/system_agent/PlaceHolder.png" alt="艺术装置" class="project-img">
+        <div class="project-overlay">
+          <h3 class="project-title">流动的墙</h3>
+          <p class="project-category">空间装置 | 2024</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 客户评价 -->
+  <section class="testimonials" id="testimonials">
+    <div class="section-header fade-in">
+      <h2>客户心声</h2>
+      <p>他们说，我们听，然后创造更好的空间</p>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card scale-in">
+        <div class="quote-icon">"</div>
+        <p class="testimonial-text">李超哲团队彻底改变了我对空间的认知。他们用黑白灰的极简色调，却创造出最温暖的家。每个细节都经过深思熟虑，现在我的家不仅美观，更充满生活的诗意。</p>
+        <div class="client-info">
+          <div class="client-avatar">W</div>
+          <div class="client-details">
+            <h4 class="client-name">王女士</h4>
+            <p class="client-project">滨江豪宅项目业主</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card scale-in">
+        <div class="quote-icon">"</div>
+        <p class="testimonial-text">作为一家精品咖啡馆，我们需要独特的空间体验。哲文设计用光影和几何线条创造了令人惊叹的空间，顾客都说这里像艺术馆一样。开业三个月，客流量增长了40%。</p>
+        <div class="client-info">
+          <div class="client-avatar">C</div>
+          <div class="client-details">
+            <h4 class="client-name">陈先生</h4>
+            <p class="client-project">「时光」咖啡馆创始人</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card scale-in">
+        <div class="quote-icon">"</div>
+        <p class="testimonial-text">与李超哲合作的美术馆项目获得了业内高度评价。他将东方美学与现代设计语言完美融合，创造出既传统又前卫的展览空间。特别欣赏他对材质和光影的掌控能力。</p>
+        <div class="client-info">
+          <div class="client-avatar">L</div>
+          <div class="client-details">
+            <h4 class="client-name">林馆长</h4>
+            <p class="client-project">市立美术馆馆长</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section class="about" id="about">
+    <div class="about-content">
+      <div class="about-text fade-in">
+        <h2>关于哲文设计工作室</h2>
+        <p>由李超哲于2015年创立，我们是一支专注于高端室内设计的创意团队。我们相信，真正的设计不是装饰表面，而是编织人与空间的情感纽带。在数字时代，我们坚持手绘草图的传统，每一份设计都从一张白纸开始。</p>
+        <p>工作室名称"哲文"源自"哲思"与"文心"，寓意以哲学思维探索空间本质，以文学情怀注入设计灵魂。我们拒绝千篇一律的模板化方案，每件作品都是对空间本质的深度探索。</p>
+        
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-number">120+</div>
+            <div class="stat-label">完成项目</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">8</div>
+            <div class="stat-label">设计大奖</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">98%</div>
+            <div class="stat-label">客户满意度</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">9</div>
+            <div class="stat-label">专业领域</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-image fade-in">
+        <img src="https://bailian-bmp-pre.oss-cn-hangzhou.aliyuncs.com/public/system_agent/PlaceHolder.png" alt="李超哲设计师">
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer id="contact">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>哲文设计工作室</h3>
+        <p>用黑白灰的极简语言，讲述空间的诗意故事。我们专注于创造有温度、有灵魂的室内空间，让每个设计都成为独一无二的艺术品。</p>
+        <div class="social-links">
+          <a href="#" class="social-icon" aria-label="微信">WX</a>
+          <a href="#" class="social-icon" aria-label="小红书">XH</a>
+          <a href="#" class="social-icon" aria-label="Instagram">IN</a>
+          <a href="#" class="social-icon" aria-label="Behance">BE</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>服务项目</h3>
+        <ul class="footer-links">
+          <li><a href="#">高端住宅设计</a></li>
+          <li><a href="#">商业空间设计</a></li>
+          <li><a href="#">文化空间设计</a></li>
+          <li><a href="#">艺术装置设计</a></li>
+          <li><a href="#">软装陈设设计</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>联系信息</h3>
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon">📱</div>
+            <div>15606805751</div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <div>contact@zhiwenstudio.com</div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>杭州市西湖区创意路88号设计大厦B座12层</div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕒</div>
+            <div>周一至周六 9:00-18:00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>© 2024 哲文设计工作室 | 李超哲室内设计事务所 版权所有</p>
+    </div>
+  </footer>
+  
+  <div class="back-to-top" id="backToTop">↑</div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // 导航栏滚动效果
+      const header = document.getElementById('header');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 100) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+      
+      // 英雄区域内容淡入
+      const heroContent = document.querySelector('.hero-content');
+      setTimeout(() => {
+        heroContent.classList.add('show');
+      }, 300);
+      
+      // 滚动动画效果
+      const fadeElements = document.querySelectorAll('.fade-in, .scale-in');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('appear');
+          }
+        });
+      }, {
+        threshold: 0.15
+      });
+      
+      fadeElements.forEach(element => {
+        observer.observe(element);
+      });
+      
+      // 作品集筛选
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const projects = document.querySelectorAll('.project');
+      
+      filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          // 更新活动按钮
+          filterButtons.forEach(btn => btn.classList.remove('active'));
+          button.classList.add('active');
+          
+          // 筛选项目
+          const filter = button.getAttribute('data-filter');
+          
+          projects.forEach(project => {
+            if (filter === 'all' || project.getAttribute('data-category') === filter) {
+              project.style.display = 'block';
+              setTimeout(() => {
+                project.style.opacity = '1';
+                project.style.transform = 'translateY(0)';
+              }, 50);
+            } else {
+              project.style.opacity = '0';
+              project.style.transform = 'translateY(20px)';
+              setTimeout(() => {
+                project.style.display = 'none';
+              }, 300);
+            }
+          });
+        });
+      });
+      
+      // 回到顶部按钮
+      const backToTop = document.getElementById('backToTop');
+      
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 800) {
+          backToTop.classList.add('show');
+        } else {
+          backToTop.classList.remove('show');
+        }
+      });
+      
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+      
+      // 平滑滚动到锚点
+      document.querySelectorAll('nav a, .btn, .cta-buttons a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          
+          if (targetId === '#') return;
+          
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+      
+      // 网格悬停效果增强
+      const gridItems = document.querySelectorAll('.layer-2 div');
+      gridItems.forEach((item, index) => {
+        item.addEventListener('mouseenter', () => {
+          // 创建波纹效果
+          const ripple = document.createElement('div');
+          ripple.classList.add('ripple');
+          ripple.style.position = 'absolute';
+          ripple.style.borderRadius = '50%';
+          ripple.style.backgroundColor = 'rgba(0,0,0,0.1)';
+          ripple.style.transform = 'scale(0)';
+          ripple.style.animation = 'ripple 600ms linear';
+          ripple.style.left = '50%';
+          ripple.style.top = '50%';
+          
+          item.appendChild(ripple);
+          
+          setTimeout(() => {
+            ripple.remove();
+          }, 600);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
